@@ -1,0 +1,15 @@
+{$DOMAIN} {
+    handle /api/* {
+        rewrite * /index.php
+        reverse_proxy backend:9000 {
+            transport fastcgi {
+                root /var/www/html/public
+                split .php
+            }
+        }
+    }
+
+    handle {
+        reverse_proxy frontend:80
+    }
+}

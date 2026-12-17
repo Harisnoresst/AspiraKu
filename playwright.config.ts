@@ -1,0 +1,9 @@
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './e2e',
+  workers: 1,
+  timeout: 120_000,
+  reporter: [['list'], ['html', { open: 'never' }]],
+  use: { baseURL: 'https://aspiraku.sbs', screenshot: 'on' },
+});

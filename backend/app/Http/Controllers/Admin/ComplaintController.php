@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Complaint;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ComplaintController extends Controller
 {
@@ -40,5 +42,15 @@ class ComplaintController extends Controller
         ])->findOrFail($id);
 
         return response()->json(['complaint' => $complaint]);
+    }
+
+    public function downloadEvidence(int $id, int $evidenceId): StreamedResponse|JsonResponse
+    {
+        $complaint = Complaint::findOrFail($id);
+        $evidence = $complaint->evidences()->findOrFail($evidenceId);
+
+        abort_unless(Storage::disk('local')->exists($evidence->file_path), 404);
+
+        return Storage::disk('local')->response($evidence->file_path, $evidence->file_name);
     }
 }

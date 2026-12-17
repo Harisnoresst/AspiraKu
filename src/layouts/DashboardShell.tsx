@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { ClipboardList, FileBarChart2, FileText, History, LayoutDashboard, Loader2, LogOut, MessageSquareText, PlusCircle, Tag, UserCircle2, UserCog } from 'lucide-react';
+import { ClipboardList, FileBarChart2, FileText, History, LayoutDashboard, Loader2, LogOut, PlusCircle, Tag, UserCircle2, UserCog } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { roleHomePath, roleLabel, roleLoginPath, type Role } from '@/lib/auth';
 import { ScrollProgress } from '@/components/fx';
@@ -36,8 +36,12 @@ function navItems(role: Role): NavItem[] {
 
 function BrandMark({ className = '' }: { className?: string }) {
   return (
-    <span className={`brand-grad flex shrink-0 items-center justify-center rounded-xl text-white shadow-md shadow-[#4A7CE0]/40 ${className}`}>
-      <MessageSquareText className="h-1/2 w-1/2" />
+    <span className={`brand-grad flex shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-md shadow-[#4A7CE0]/40 ${className}`}>
+      <img
+        src="/images/logo-aspiraku.png"
+        alt="Logo Aspiraku"
+        className="h-full w-full object-contain"
+      />
     </span>
   );
 }
@@ -74,7 +78,7 @@ export default function DashboardShell() {
           <span className="anim-blob absolute -left-10 -top-10 h-40 w-40 rounded-full bg-[#4A7CE0]/30 blur-3xl" />
           <span className="absolute -left-16 top-[42%] h-44 w-44 rounded-full border-[18px] border-white/[0.04]" />
           <span className="anim-blob absolute -bottom-16 -right-12 h-48 w-48 rounded-full bg-[#9FC1FF]/15 blur-3xl [animation-delay:-4s]" />
-          <MessageSquareText className="absolute -bottom-6 -left-8 h-36 w-36 -rotate-12 text-white/[0.05]" strokeWidth={1} />
+          <img src="/images/logo-aspiraku.png" alt="" className="absolute -bottom-6 -left-8 h-36 w-36 -rotate-12 object-contain opacity-5" />
           <span className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-[#9FC1FF]/30 to-transparent" />
         </div>
         <Link to={home} className="mx-3.5 flex h-11 items-center gap-3 rounded-xl" aria-label="Aspiraku">

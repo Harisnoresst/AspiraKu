@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ComplaintController extends Controller
 {
@@ -125,7 +126,7 @@ class ComplaintController extends Controller
     }
 
     // Akses bukti lewat endpoint ber-policy (stream dari disk privat)
-    public function downloadEvidence(Request $request, int $id, int $evidenceId): BinaryFileResponse|JsonResponse
+    public function downloadEvidence(Request $request, int $id, int $evidenceId): StreamedResponse|BinaryFileResponse|JsonResponse
     {
         $complaint = Complaint::findOrFail($id);
         if ($complaint->user_id !== $request->user()->id) {

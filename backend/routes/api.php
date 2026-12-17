@@ -61,6 +61,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::get('/complaints', [AdminComplaintController::class, 'index']);
         Route::get('/complaints/{id}', [AdminComplaintController::class, 'show']);
+        Route::get('/complaints/{id}/evidences/{evidenceId}', [AdminComplaintController::class, 'downloadEvidence']);
 
         // CRUD kategori (tanpa hard delete jika sudah dipakai)
         Route::get('/categories', [CategoryController::class, 'index']);

@@ -4,13 +4,15 @@ namespace App\Http\Controllers\Petugas;
 
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
+use App\Models\Assignment;
 use App\Models\Complaint;
 use App\Models\ComplaintHistory;
 use App\Models\FollowUp;
-use App\Models\Assignment;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ComplaintController extends Controller
 {
@@ -159,7 +161,7 @@ class ComplaintController extends Controller
         ]);
     }
 
-    public function downloadEvidence(Request $request, int $id, int $evidenceId)
+    public function downloadEvidence(Request $request, int $id, int $evidenceId): StreamedResponse|JsonResponse
     {
         $complaint = Complaint::findOrFail($id);
         if (! $this->isActiveAssignment($complaint->id, $request->user()->id)) {
@@ -168,9 +170,9 @@ class ComplaintController extends Controller
 
         $evidence = $complaint->evidences()->findOrFail($evidenceId);
 
-        abort_unless(\Illuminate\Support\Facades\Storage::disk('local')->exists($evidence->file_path), 404);
+        abort_unless(Storage::disk('local')->exists($evidence->file_path), 404);
 
-        return \Illuminate\Support\Facades\Storage::disk('local')->response($evidence->file_path, $evidence->file_name);
+        return Storage::disk('local')->response($evidence->file_path, $evidence->file_name);
     }
 
     private function isActiveAssignment(int $complaintId, int $officerId): bool

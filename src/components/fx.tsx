@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { CheckCircle2, MessageSquareText, type LucideIcon } from 'lucide-react';
+import { CheckCircle2, type LucideIcon } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
 import { useCountUp } from '@/hooks/useCountUp';
 
@@ -96,7 +96,9 @@ export function PageHeader({ icon: Icon, label, title, desc, children }: { icon:
             <span className="absolute inset-2 rounded-[1.5rem] bg-gradient-to-br from-[#9FC1FF] to-[#4A7CE0]" />
             <Icon className="relative h-12 w-12" />
           </span>
-          <span aria-hidden className="anim-float absolute left-6 top-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-[#C5DAFF] backdrop-blur [animation-delay:-2s]"><MessageSquareText className="h-5 w-5" /></span>
+          <span aria-hidden className="anim-float absolute left-6 top-6 flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-2 backdrop-blur [animation-delay:-2s]">
+            <img src="/images/logo-aspiraku.png" alt="" className="h-full w-full object-contain" />
+          </span>
           <span aria-hidden className="anim-float absolute bottom-4 right-8 flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#C5DAFF] backdrop-blur [animation-delay:-4s]"><CheckCircle2 className="h-4 w-4" /></span>
           <span aria-hidden className="anim-float absolute right-4 top-2 h-3 w-3 rounded-full bg-[#9FC1FF] [animation-delay:-1s]" />
         </div>

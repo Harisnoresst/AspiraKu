@@ -1,13 +1,16 @@
 import { useEffect, type ReactNode } from 'react';
-import { CheckCircle2, ChevronLeft, ChevronRight, Inbox, MessageSquareText, ShieldAlert, X } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ChevronRight, Inbox, ShieldAlert, X } from 'lucide-react';
 
-// ---- Logo / brand ----
 export function Brand({ size = 'md', light = false }: { size?: 'md' | 'lg'; light?: boolean }) {
   const box = size === 'lg' ? 'h-11 w-11' : 'h-9 w-9';
   return (
     <span className="inline-flex items-center gap-2.5">
-      <span className={`${box} brand-grad flex items-center justify-center rounded-xl text-white shadow-md shadow-blue-300/40`}>
-        <MessageSquareText className={size === 'lg' ? 'h-6 w-6' : 'h-5 w-5'} />
+      <span className={`${box} brand-grad flex shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-md shadow-blue-300/40`}>
+        <img
+          src="/images/logo-aspiraku.png"
+          alt="Logo Aspiraku"
+          className="h-full w-full object-contain"
+        />
       </span>
       <span className={`${size === 'lg' ? 'text-2xl' : 'text-xl'} font-extrabold tracking-tight ${light ? 'text-white' : 'text-slate-900'}`}>
         Aspira<span className={light ? 'text-sky-200' : 'text-sky-600'}>ku</span>
@@ -77,7 +80,6 @@ export function ErrorState({ message }: { message: string }) {
     </div>
   );
 }
-
 
 // ---- Form ----
 export function FormField({ label, error, children, hint }: { label: string; error?: string; hint?: string; children: ReactNode }) {
